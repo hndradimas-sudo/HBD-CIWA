@@ -1,0 +1,551 @@
+<<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 24th Birthday, Ciwa! 🎀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink-light:  #FFE4F0;
+      --pink-mid:    #FFB6D9;
+      --pink-hot:    #FF69B4;
+      --pink-deep:   #E91E8C;
+      --pink-blush:  #FFC2DC;
+      --capy-brown:  #C8956C;
+      --capy-dark:   #8B6355;
+      --cream:       #FFF5F9;
+      --text-dark:   #5A2D4F;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #FFE4F0 0%, #FFC2DC 40%, #FFB6D9 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text-dark);
+    }
+
+    .bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .bubble {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,105,180,.18);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(1); opacity: .7; }
+      100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+    }
+
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    .wrapper { position: relative; z-index: 1; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem; gap: 1.2rem;
+    }
+
+    .hero-badge {
+      background: var(--pink-hot); color: #fff;
+      font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      padding: .4rem 1.2rem; border-radius: 99px;
+      box-shadow: 0 4px 14px rgba(233,30,140,.35);
+      animation: popIn .6s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.8rem, 9vw, 6rem);
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--pink-deep), var(--pink-hot), #FF1493);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(233,30,140,.3));
+      animation: popIn .7s .1s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 700; color: var(--pink-deep);
+      animation: popIn .7s .2s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity:0; transform: scale(.7) translateY(20px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+
+    .capy-hero-wrap {
+      position: relative; width: 260px; height: 260px;
+      animation: floatBob 3s ease-in-out infinite;
+    }
+    @keyframes floatBob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    .capy-hero-wrap .sparkles { position: absolute; inset: 0; pointer-events: none; }
+    .sparkle {
+      position: absolute; font-size: 1.4rem;
+      animation: sparklePop 1.8s ease-in-out infinite;
+    }
+    @keyframes sparklePop {
+      0%,100% { opacity:.4; transform: scale(.8) rotate(0deg); }
+      50%      { opacity:1;  transform: scale(1.3) rotate(20deg); }
+    }
+
+    .scroll-hint { margin-top: .5rem; font-size: .9rem; color: var(--pink-hot); animation: bounce 1.4s infinite; }
+    @keyframes bounce { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
+
+    section {
+      padding: 5rem 1.5rem;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 2.5rem;
+    }
+
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: var(--pink-deep); text-align: center;
+    }
+
+    #cake-section { background: rgba(255,255,255,.4); backdrop-filter: blur(8px); }
+
+    .cake-card {
+      background: #fff; border-radius: 28px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 8px 40px rgba(233,30,140,.18);
+      text-align: center; max-width: 400px;
+    }
+
+    .cake-svg-wrap { position: relative; display: inline-block; cursor: pointer; }
+    .cake-svg-wrap:hover svg { transform: scale(1.03); }
+    .cake-svg-wrap svg { transition: transform .25s; display: block; }
+
+    .cake-instruction { margin-top: 1rem; font-size: .95rem; font-weight: 700; color: var(--pink-hot); }
+
+    .candle-flame { animation: flicker 1s ease-in-out infinite alternate; transform-origin: center bottom; }
+    @keyframes flicker {
+      from { transform: scaleY(1) scaleX(1) translateX(0); }
+      to   { transform: scaleY(.85) scaleX(1.15) translateX(1px); }
+    }
+    .smoke { opacity: 0; }
+    .smoke.active { animation: smokeRise 1.2s ease-out forwards; }
+    @keyframes smokeRise {
+      0%  { opacity:.7; transform: translateY(0) scaleX(1); }
+      100%{ opacity:0;  transform: translateY(-22px) scaleX(2); }
+    }
+
+    .wish-pop {
+      margin-top: 1.2rem; font-size: 1.1rem; font-weight: 800;
+      color: var(--pink-deep); opacity: 0;
+      transform: scale(.8); transition: all .45s cubic-bezier(.34,1.56,.64,1);
+      min-height: 2rem;
+    }
+    .wish-pop.show { opacity: 1; transform: scale(1); }
+
+    #gift-section { background: linear-gradient(160deg, #FFE4F0 0%, #FFC2DC 100%); }
+
+    .gifts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 1.5rem; width: 100%; max-width: 700px;
+    }
+
+    .gift-box {
+      background: #fff; border-radius: 22px;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 6px 24px rgba(233,30,140,.15);
+      text-align: center; cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      user-select: none;
+    }
+    .gift-box:hover  { transform: translateY(-6px) rotate(-2deg); box-shadow: 0 14px 36px rgba(233,30,140,.25); }
+    .gift-box:active { transform: scale(.95); }
+
+    .gift-emoji { font-size: 3.5rem; display: block; }
+    .gift-box.opened .gift-emoji { animation: openBounce .5s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes openBounce {
+      0%  { transform: scale(1); }
+      40% { transform: scale(1.5) rotate(15deg); }
+      100%{ transform: scale(1); }
+    }
+    .gift-label { margin-top: .5rem; font-size: .9rem; font-weight: 800; color: var(--pink-deep); }
+    .gift-msg   { margin-top: .4rem; font-size: .78rem; color: #b06090; min-height: 1rem; }
+
+    #message-section { background: rgba(255,255,255,.45); backdrop-filter: blur(8px); }
+
+    .message-card {
+      background: #fff; border-radius: 28px;
+      padding: 2.5rem; max-width: 560px; width: 100%;
+      box-shadow: 0 8px 40px rgba(233,30,140,.18);
+      text-align: center;
+    }
+    .message-card p { font-size: 1.15rem; line-height: 1.8; color: var(--text-dark); font-weight: 600; }
+    .message-card .signature { margin-top: 1.5rem; font-family: 'Pacifico', cursive; font-size: 1.4rem; color: var(--pink-deep); }
+
+    #parade-section {
+      background: linear-gradient(135deg,#FF69B4 0%,#E91E8C 100%);
+      overflow: hidden; min-height: 220px;
+      flex-direction: row; padding: 2rem 0; position: relative;
+    }
+
+    .parade-track {
+      display: flex; align-items: center;
+      animation: marchLeft 14s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marchLeft {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+    .parade-capy { font-size: 3.5rem; margin: 0 1.5rem; display: inline-block; }
+    .parade-text { font-family: 'Pacifico', cursive; font-size: 2rem; color: #fff; opacity: .7; margin: 0 1rem; }
+
+    footer {
+      background: var(--pink-deep); color: #fff;
+      text-align: center; padding: 2rem;
+      font-size: .95rem; font-weight: 700; letter-spacing: .04em;
+    }
+
+    .confetti-btn {
+      background: linear-gradient(135deg, var(--pink-hot), var(--pink-deep));
+      color: #fff; border: none; border-radius: 99px;
+      padding: .9rem 2.4rem; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 6px 22px rgba(233,30,140,.4);
+      transition: transform .2s, box-shadow .2s;
+      font-family: 'Nunito', sans-serif;
+    }
+    .confetti-btn:hover  { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(233,30,140,.5); }
+    .confetti-btn:active { transform: scale(.96); }
+
+    .cursor-capy {
+      position: fixed; pointer-events: none; z-index: 9999;
+      font-size: 2rem; transition: transform .12s ease;
+      transform: translate(-50%, -50%);
+    }
+
+    @media (max-width: 480px) {
+      .cake-card { padding: 1.8rem 1.4rem; }
+      .gifts-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bubbles" id="bubbles"></div>
+<canvas id="confettiCanvas"></canvas>
+<div class="cursor-capy" id="cursorCapy">🐾</div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">✨ 24 Tahun yang Luar Biasa ✨</div>
+
+    <div class="capy-hero-wrap">
+      <div class="sparkles">
+        <span class="sparkle" style="top:5%;left:10%;animation-delay:.0s">✨</span>
+        <span class="sparkle" style="top:10%;right:8%;animation-delay:.4s">💖</span>
+        <span class="sparkle" style="bottom:18%;left:5%;animation-delay:.8s">🌸</span>
+        <span class="sparkle" style="bottom:10%;right:12%;animation-delay:.2s">⭐</span>
+        <span class="sparkle" style="top:45%;left:0%;animation-delay:.6s">🎀</span>
+      </div>
+      <svg width="260" height="260" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="130" cy="248" rx="70" ry="10" fill="rgba(200,100,100,.2)"/>
+        <ellipse cx="130" cy="185" rx="78" ry="55" fill="#C8956C"/>
+        <ellipse cx="130" cy="192" rx="50" ry="36" fill="#DDB899"/>
+        <rect x="64" y="218" width="28" height="26" rx="10" fill="#C8956C"/>
+        <rect x="168" y="218" width="28" height="26" rx="10" fill="#C8956C"/>
+        <rect x="84" y="222" width="22" height="18" rx="8" fill="#B07A55"/>
+        <rect x="154" y="222" width="22" height="18" rx="8" fill="#B07A55"/>
+        <ellipse cx="130" cy="125" rx="58" ry="52" fill="#C8956C"/>
+        <ellipse cx="80" cy="90" rx="18" ry="16" fill="#C8956C"/>
+        <ellipse cx="180" cy="90" rx="18" ry="16" fill="#C8956C"/>
+        <ellipse cx="80" cy="90" rx="11" ry="10" fill="#DDB899"/>
+        <ellipse cx="180" cy="90" rx="11" ry="10" fill="#DDB899"/>
+        <ellipse cx="130" cy="148" rx="30" ry="20" fill="#DDB899"/>
+        <ellipse cx="121" cy="144" rx="5" ry="4" fill="#8B6355"/>
+        <ellipse cx="139" cy="144" rx="5" ry="4" fill="#8B6355"/>
+        <ellipse cx="110" cy="112" rx="10" ry="10" fill="#fff"/>
+        <ellipse cx="150" cy="112" rx="10" ry="10" fill="#fff"/>
+        <ellipse cx="112" cy="113" rx="6" ry="6" fill="#2c1810"/>
+        <ellipse cx="152" cy="113" rx="6" ry="6" fill="#2c1810"/>
+        <circle cx="114" cy="111" r="2.5" fill="#fff"/>
+        <circle cx="154" cy="111" r="2.5" fill="#fff"/>
+        <path d="M115 158 Q130 168 145 158" stroke="#8B6355" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="96" cy="132" rx="12" ry="8" fill="#FFB6C1" opacity=".7"/>
+        <ellipse cx="164" cy="132" rx="12" ry="8" fill="#FFB6C1" opacity=".7"/>
+        <polygon points="130,44 100,88 160,88" fill="#FF69B4"/>
+        <circle cx="130" cy="88" r="12" fill="#FFE4F0" stroke="#FF69B4" stroke-width="2"/>
+        <circle cx="130" cy="44" r="9" fill="#FF1493"/>
+        <text x="130" y="73" text-anchor="middle" font-size="18" fill="#fff">★</text>
+        <text x="172" y="82" font-size="20">🎀</text>
+        <defs>
+          <pattern id="hatStripe" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)">
+            <rect width="7" height="14" fill="#fff" opacity=".4"/>
+          </pattern>
+        </defs>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">Happy Birthday,<br/>Ciwa! 🎉</h1>
+    <p class="hero-sub">Selamat Ulang Tahun ke-24 yang menggemaskan! 🌸🐾</p>
+    <button class="confetti-btn" onclick="launchConfetti()">🎊 Rayakan Sekarang! 🎊</button>
+    <div class="scroll-hint">↓ scroll untuk kejutan ↓</div>
+  </section>
+
+  <!-- CAKE -->
+  <section id="cake-section">
+    <h2 class="section-title">🎂 Kue Ulang Tahunmu!</h2>
+    <div class="cake-card">
+      <div class="cake-svg-wrap" id="cakeWrap" onclick="blowCandles()" title="Klik untuk tiup lilin!">
+        <svg width="280" height="260" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="140" cy="242" rx="110" ry="14" fill="#f0c0d0"/>
+          <rect x="30" y="185" width="220" height="55" rx="16" fill="#FF69B4"/>
+          <rect x="30" y="185" width="220" height="18" rx="10" fill="#FF1493" opacity=".3"/>
+          <circle cx="70"  cy="215" r="7" fill="#fff" opacity=".6"/>
+          <circle cx="110" cy="210" r="5" fill="#FFE4F0" opacity=".7"/>
+          <circle cx="150" cy="218" r="7" fill="#fff" opacity=".6"/>
+          <circle cx="190" cy="210" r="5" fill="#FFE4F0" opacity=".7"/>
+          <circle cx="220" cy="216" r="6" fill="#fff" opacity=".6"/>
+          <ellipse cx="140" cy="185" rx="110" ry="14" fill="#FFF0F8"/>
+          <rect x="52" y="130" width="176" height="58" rx="14" fill="#FFB6D9"/>
+          <rect x="52" y="130" width="176" height="16" rx="8" fill="#FF69B4" opacity=".4"/>
+          <circle cx="90"  cy="160" r="6" fill="#FF1493" opacity=".5"/>
+          <circle cx="140" cy="158" r="8" fill="#FF1493" opacity=".5"/>
+          <circle cx="190" cy="162" r="6" fill="#FF1493" opacity=".5"/>
+          <ellipse cx="140" cy="130" rx="88" ry="12" fill="#FFF0F8"/>
+          <rect x="78" y="88" width="124" height="44" rx="12" fill="#FFC2DC"/>
+          <text x="140" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#E91E8C" font-weight="bold">Happy Birthday!</text>
+          <ellipse cx="140" cy="88" rx="62" ry="10" fill="#FFF0F8"/>
+          <g id="candlesGroup">
+            <rect x="88"  y="58" width="11" height="30" rx="4" fill="#FF69B4"/>
+            <ellipse class="candle-flame" cx="93"  cy="56" rx="5" ry="8" fill="#FFD700" id="f1"/>
+            <ellipse class="candle-flame" cx="93"  cy="56" rx="3" ry="5" fill="#FFF" id="f1i" opacity=".6"/>
+            <ellipse class="smoke" cx="93"  cy="52" rx="4" ry="7" fill="#aaa" id="s1"/>
+            <rect x="113" y="52" width="11" height="36" rx="4" fill="#9C27B0"/>
+            <ellipse class="candle-flame" cx="118" cy="50" rx="5" ry="8" fill="#FFD700" id="f2"/>
+            <ellipse class="candle-flame" cx="118" cy="50" rx="3" ry="5" fill="#FFF" id="f2i" opacity=".6"/>
+            <ellipse class="smoke" cx="118" cy="46" rx="4" ry="7" fill="#aaa" id="s2"/>
+            <rect x="134" y="48" width="12" height="40" rx="4" fill="#E91E8C"/>
+            <text x="140" y="74" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">2</text>
+            <ellipse class="candle-flame" cx="140" cy="46" rx="5" ry="8" fill="#FFD700" id="f3"/>
+            <ellipse class="candle-flame" cx="140" cy="46" rx="3" ry="5" fill="#FFF" id="f3i" opacity=".6"/>
+            <ellipse class="smoke" cx="140" cy="42" rx="4" ry="7" fill="#aaa" id="s3"/>
+            <rect x="157" y="50" width="12" height="38" rx="4" fill="#FF69B4"/>
+            <text x="163" y="74" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">4</text>
+            <ellipse class="candle-flame" cx="163" cy="48" rx="5" ry="8" fill="#FFD700" id="f4"/>
+            <ellipse class="candle-flame" cx="163" cy="48" rx="3" ry="5" fill="#FFF" id="f4i" opacity=".6"/>
+            <ellipse class="smoke" cx="163" cy="44" rx="4" ry="7" fill="#aaa" id="s4"/>
+            <rect x="180" y="56" width="11" height="32" rx="4" fill="#9C27B0"/>
+            <ellipse class="candle-flame" cx="185" cy="54" rx="5" ry="8" fill="#FFD700" id="f5"/>
+            <ellipse class="candle-flame" cx="185" cy="54" rx="3" ry="5" fill="#FFF" id="f5i" opacity=".6"/>
+            <ellipse class="smoke" cx="185" cy="50" rx="4" ry="7" fill="#aaa" id="s5"/>
+          </g>
+          <g transform="translate(115,28) scale(.45)">
+            <ellipse cx="55" cy="45" rx="38" ry="30" fill="#C8956C"/>
+            <ellipse cx="55" cy="48" rx="25" ry="20" fill="#DDB899"/>
+            <ellipse cx="30" cy="28" rx="10" ry="9" fill="#C8956C"/>
+            <ellipse cx="80" cy="28" rx="10" ry="9" fill="#C8956C"/>
+            <ellipse cx="55" cy="62" rx="16" ry="11" fill="#DDB899"/>
+            <ellipse cx="49" cy="59" rx="3" ry="2.5" fill="#8B6355"/>
+            <ellipse cx="61" cy="59" rx="3" ry="2.5" fill="#8B6355"/>
+            <ellipse cx="44" cy="38" rx="6" ry="6" fill="#fff"/>
+            <ellipse cx="66" cy="38" rx="6" ry="6" fill="#fff"/>
+            <ellipse cx="45" cy="39" rx="4" ry="4" fill="#1a0a05"/>
+            <ellipse cx="67" cy="39" rx="4" ry="4" fill="#1a0a05"/>
+            <circle cx="46" cy="38" r="1.5" fill="#fff"/>
+            <circle cx="68" cy="38" r="1.5" fill="#fff"/>
+            <ellipse cx="36" cy="50" rx="7" ry="5" fill="#FFB6C1" opacity=".8"/>
+            <ellipse cx="74" cy="50" rx="7" ry="5" fill="#FFB6C1" opacity=".8"/>
+            <polygon points="55,4 40,22 70,22" fill="#FF69B4"/>
+            <circle cx="55" cy="22" r="6" fill="#FFF0F8" stroke="#FF69B4"/>
+            <circle cx="55" cy="4"  r="5" fill="#FF1493"/>
+          </g>
+        </svg>
+      </div>
+      <p class="cake-instruction">👆 Klik kue untuk meniup lilin!</p>
+      <div class="wish-pop" id="wishPop">🌟 Semoga semua harapanmu terkabul! 🌟</div>
+    </div>
+  </section>
+
+  <!-- GIFTS -->
+  <section id="gift-section">
+    <h2 class="section-title">🎁 Hadiah Untuk Ciwa!</h2>
+    <p style="text-align:center;font-weight:700;color:var(--pink-deep);">Klik setiap kado untuk membukanya! 🎀</p>
+    <div class="gifts-grid" id="giftsGrid"></div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section id="message-section">
+    <h2 class="section-title">💌 Pesan Spesial</h2>
+    <div class="message-card">
+      <p>
+        Hei <strong>Ciwa</strong>! 🌸<br/><br/>
+        Di hari yang spesial ini, semoga kamu selalu dikelilingi kebahagiaan,
+        cinta, dan tentunya… banyak capybara menggemaskan! 🐾<br/><br/>
+        Umur 24 adalah awal dari petualangan baru yang luar biasa.
+        Tetaplah menjadi dirimu yang cantik, kuat, dan selalu bikin orang
+        di sekitarmu tersenyum. 💖<br/><br/>
+        Semoga semua mimpimu terwujud, semua doamu dikabulkan, dan
+        hari-harimu selalu berwarna seperti tema ulang tahunmu yang pink ini! 🩷
+      </p>
+      <div class="signature">With love 🎀</div>
+    </div>
+    <button class="confetti-btn" onclick="launchConfetti()">🎉 Confetti lagi! 🎉</button>
+  </section>
+
+  <!-- PARADE -->
+  <section id="parade-section">
+    <div class="parade-track">
+      <span class="parade-capy">🐾</span><span class="parade-text">Happy Birthday Ciwa!</span>
+      <span class="parade-capy">🎂</span><span class="parade-text">24 tahun & makin kece!</span>
+      <span class="parade-capy">🌸</span><span class="parade-text">Love you to the moon!</span>
+      <span class="parade-capy">🎀</span><span class="parade-text">Stay cute & capybara!</span>
+      <span class="parade-capy">💖</span><span class="parade-text">Happy Birthday Ciwa!</span>
+      <span class="parade-capy">🐾</span><span class="parade-text">Semoga selalu bahagia!</span>
+      <span class="parade-capy">🎉</span><span class="parade-text">24 tahun & makin kece!</span>
+      <span class="parade-capy">🌸</span>
+    </div>
+  </section>
+
+  <footer>
+    Made with 💖 for Ciwa's 24th Birthday &nbsp;|&nbsp; 🐾 Capybara Gang 🐾
+  </footer>
+
+</div>
+
+<script>
+// BUBBLES
+(function(){
+  const container = document.getElementById('bubbles');
+  for(let i=0;i<22;i++){
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = Math.random()*60+20;
+    b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(b);
+  }
+})();
+
+// CURSOR CAPY
+const cursorCapy = document.getElementById('cursorCapy');
+const capyEmojis = ['🐾','🌸','💖','✨','🎀','🎊'];
+let capyIdx = 0;
+document.addEventListener('mousemove', e => {
+  cursorCapy.style.left = e.clientX + 'px';
+  cursorCapy.style.top  = e.clientY + 'px';
+});
+document.addEventListener('click', () => {
+  capyIdx = (capyIdx+1) % capyEmojis.length;
+  cursorCapy.textContent = capyEmojis[capyIdx];
+});
+
+// CONFETTI
+const canvas = document.getElementById('confettiCanvas');
+const ctx    = canvas.getContext('2d');
+let pieces   = [];
+let animFrame = null;
+
+function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const colors = ['#FF69B4','#FF1493','#FFB6D9','#9C27B0','#FFD700','#FFC0CB','#E91E8C','#fff'];
+const shapes = ['circle','rect','heart'];
+
+function makePiece(){
+  return {
+    x: Math.random()*canvas.width, y:-20,
+    r: Math.random()*8+5,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    shape: shapes[Math.floor(Math.random()*shapes.length)],
+    vx:(Math.random()-.5)*5, vy:Math.random()*4+2,
+    angle:Math.random()*Math.PI*2, spin:(Math.random()-.5)*.25, life:1,
+  };
+}
+
+function drawHeart(ctx,x,y,size,color){
+  ctx.save(); ctx.translate(x,y); ctx.scale(size/16,size/16);
+  ctx.beginPath(); ctx.moveTo(0,-4);
+  ctx.bezierCurveTo(4,-8,9,-4,0,4);
+  ctx.bezierCurveTo(-9,-4,-4,-8,0,-4);
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill(); ctx.restore();
+}
+
+function animateConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach((p,i)=>{
+    p.x+=p.vx; p.y+=p.vy; p.angle+=p.spin; p.vy+=.06; p.life-=.007;
+    ctx.save(); ctx.globalAlpha=Math.max(0,p.life);
+    ctx.translate(p.x,p.y); ctx.rotate(p.angle);
+    if(p.shape==='circle'){ ctx.beginPath(); ctx.arc(0,0,p.r,0,Math.PI*2); ctx.fillStyle=p.color; ctx.fill(); }
+    else if(p.shape==='rect'){ ctx.fillStyle=p.color; ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r); }
+    else { ctx.restore(); drawHeart(ctx,p.x,p.y,p.r*2,p.color); ctx.save(); }
+    ctx.restore();
+    if(p.life<=0||p.y>canvas.height+30) pieces.splice(i,1);
+  });
+  if(pieces.length>0) animFrame=requestAnimationFrame(animateConfetti);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+function launchConfetti(count=220){
+  if(animFrame) cancelAnimationFrame(animFrame);
+  for(let i=0;i<count;i++){
+    const p=makePiece(); p.x=Math.random()*canvas.width; p.y=-Math.random()*200; pieces.push(p);
+  }
+  animateConfetti();
+}
+
+// CANDLES
+let candlesBown = false;
+function blowCandles(){
+  if(candlesBown) return;
+  candlesBown = true;
+  for(let i=1;i<=5;i++){
+    document.getElementById(`f${i}`)?.remove();
+    document.getElementById(`f${i}i`)?.remove();
+    const smoke = document.getElementById(`s${i}`);
+    if(smoke) smoke.classList.add('active');
+  }
+  setTimeout(()=>{
+    document.getElementById('wishPop').classList.add('show');
+    launchConfetti(300);
+  }, 800);
+}
+
+// GIFTS
+const gifts = [
+  { emoji:'🎁', name:'Kesehatan',    msg:'Tubuh selalu sehat & fit! 💪' },
+  { emoji:'🌸', name:'Kebahagiaan', msg:'Senyum tiada henti! 😊' },
+  { emoji:'💖', name:'Cinta',        msg:'Dikelilingi orang terkasih! 🥰' },
+  { emoji:'⭐', name:'Karir',        msg:'Sukses di setiap langkah! 🚀' },
+  { emoji:'🍰', name:'Rezeki',       msg:'Rezeki mengalir deras! 💸' },
+  { emoji:'🐾', name:'Capybara',     msg:'Selalu ada capybara lucu! 🐾' },
+];
+
+const grid = document.getElementById('giftsGrid');
+gifts.forEach((g,i)=>{
+  const div = document.createElement('div');
+  div.className = 'gift-box';
+  div.innerHTML = `<span class="gift-emoji">${g.emoji}</span><div class="gift-label">${g.name}</div><div class="gift-msg" id="msg${i}"></div>`;
+  div.addEventListener('click',()=>{
+    if(div.classList.contains('opened')) return;
+    div.classList.add('opened');
+    document.getElementById(`msg${i}`).textContent = g.msg;
+    launchConfetti(80);
+  });
+  grid.appendChild(div);
+});
+
+// Auto confetti on load
+window.addEventListener('load',()=>setTimeout(()=>launchConfetti(180),600));
+</script>
+</body>
+</html>
